@@ -1,0 +1,11 @@
+/* See BLEED in fleet-grid.tsx: the size snaps to whole pitches plus the bleed. */
+.crop {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  width: calc(round(down, 100% - var(--bleed), var(--pitch)) + var(--bleed));
+  height: calc(round(down, 100% - var(--bleed), var(--pitch)) + var(--bleed));
+}

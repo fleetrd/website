@@ -1,0 +1,205 @@
+/*
+ * fleetrd design tokens, copied from the fleetrd design system's tokens.css.
+ *
+ * Two changes from the original: the @font-face rules are gone, because
+ * next/font loads Archivo and Martian Mono (see src/app/layout.tsx), and
+ * --font-sans and --font-mono point at the variables next/font sets.
+ * Change values in the design system first, then copy them here.
+ */
+:root, [data-theme="light"] {
+  --ink: #111111; /* The logo ink. Constant across themes: the mark on light grounds, the terminal ground in the light theme, text on signal. Not a theme-aware text color; for text use `fg`. */
+  --paper: #f2f2ef; /* Unbleached paper. Constant across themes: the mark on ink, terminal text. For the page ground use `bg`. */
+  --signal: #ff4f00; /* International-orange fill. Marks what is live or needs a human: a failure, the hovered primary action, the one brand block in a composition. Never more than ~5% of a view. Text on it is `on-signal`. */
+  --on-signal: #111111; /* Text and marks on a `signal` fill (5.7:1 light, 6.0:1 dark). Never white on signal. */
+  --bg: #f2f2ef; /* Page ground. Light theme is paper; dark theme is the logo ink. */
+  --bg-raised: #ffffff; /* Panels, inputs, table bodies: anything that sits on `bg` behind a 1px `line`. Elevation is this shift plus a hairline, never a shadow. */
+  --bg-sunken: #e6e6e2; /* Wells: inline code, table header rows, hovered rows, disabled controls. */
+  --bg-inverse: #111111; /* Inverted blocks: primary buttons, notice strips, the info label. Text on it is `fg-inverse`. */
+  --term-bg: #111111; /* Terminal and code-block ground. Dark in both themes; in the dark theme it sits one step below `bg` and takes a 1px `line` border. */
+  --line: #d2d2cd; /* Hairlines: panel edges, table rules, dividers. Decorative structure only; never the sole boundary of a control. */
+  --line-strong: #111111; /* Control borders (inputs, secondary buttons) and 2px emphasis rules. 3:1 or better on `bg` and `bg-raised` in both themes. */
+  --fg: #111111; /* Primary text and marks on `bg`, `bg-raised`, `bg-sunken` (16.8:1 / 18.9:1 light, 16.8:1 dark). */
+  --fg-muted: #5c5c58; /* Secondary text: metadata, hints, table secondary columns, captions. Readable on `bg`, `bg-raised` and `bg-sunken` (5.4:1 or better in both themes). */
+  --fg-subtle: #9a9a95; /* Disabled text and placeholder hints only. Below 4.5:1 by design: never use it for content someone must read. */
+  --fg-inverse: #f2f2ef; /* Text on `bg-inverse`. */
+  --signal-fg: #b83800; /* Signal as text: links on hover, the fail state word, the error line under a field. 5.2:1 on `bg` light, 6.0:1 on `bg` dark. */
+  --focus: #e04600; /* Keyboard focus ring: 2px solid, 2px offset. 3.3:1 or better on every light surface, 5:1+ on dark. */
+  --term-fg: var(--paper); /* Terminal output text on `term-bg`. */
+  --term-muted: #a3a39e; /* Terminal comments, timestamps, secondary columns on `term-bg` (7.4:1). */
+  --term-ok: #3ccfae; /* OK words in terminal output on `term-bg` (9.6:1). */
+  --term-warn: #f2b400; /* WARN words in terminal output on `term-bg` (10:1). */
+  --term-line: #2e2e2c; /* Rules inside the terminal (header divider, copy button hover border) on `term-bg`. */
+  --term-prompt: #ff5a1a; /* The `$` prompt and the cursor block on `term-bg`. The only place signal is used as text in the light theme's dark terminal. */
+  --ok: #087560; /* Success word and pip. A blue-leaning green so it never reads against signal for red-green colour blindness; always paired with the word OK. On `bg`/`bg-raised`. */
+  --on-ok: #ffffff; /* Text on an `ok` fill (notice strip). */
+  --warn: #8a5a00; /* Warning word and pip on `bg`/`bg-raised`. Always paired with the word WARN. */
+  --warn-fill: #f2b400; /* Warning strip fill. Text on it is `ink` (10:1). */
+  --fail: var(--signal-fg); /* Failure word and pip. fleetrd has one alarm colour: failure IS signal. Always paired with the word FAIL. */
+  --idle: var(--fg-muted); /* Idle / unknown / skipped word and hollow pip. */
+}
+[data-theme="dark"] {
+  --ink: #111111;
+  --paper: #f2f2ef;
+  --signal: #ff5a1a;
+  --on-signal: #111111;
+  --bg: #111111;
+  --bg-raised: #1a1a1a;
+  --bg-sunken: #0a0a0a;
+  --bg-inverse: #f2f2ef;
+  --term-bg: #0a0a0a;
+  --line: #2e2e2c;
+  --line-strong: #7a7a75;
+  --fg: #f2f2ef;
+  --fg-muted: #a3a39e;
+  --fg-subtle: #5e5e5a;
+  --fg-inverse: #111111;
+  --signal-fg: #ff5a1a;
+  --focus: #ff5a1a;
+  --term-fg: var(--paper);
+  --term-muted: #a3a39e;
+  --term-ok: #3ccfae;
+  --term-warn: #f2b400;
+  --term-line: #2e2e2c;
+  --term-prompt: #ff5a1a;
+  --ok: #3ccfae;
+  --on-ok: #111111;
+  --warn: #f2b400;
+  --warn-fill: #f2b400;
+  --fail: var(--signal-fg);
+  --idle: var(--fg-muted);
+}
+:root {
+  --space-1: 4px; /* Icon-to-label gap, pip-to-word gap. */
+  --space-2: 8px; /* The gutter. Gaps between blocks, button groups, stacked fields' label-to-input. */
+  --space-3: 12px; /* Button horizontal padding (sm), table cell vertical padding. */
+  --space-4: 16px; /* Panel padding, button horizontal padding (md), table cell horizontal padding. */
+  --space-5: 24px; /* Gap between fields in a form, between panels. */
+  --space-6: 32px; /* Section padding inside a page column. */
+  --space-7: 48px; /* Between a heading block and the content it introduces on the site. */
+  --space-8: 64px; /* Between site sections (mobile). */
+  --space-9: 96px; /* Between site sections (desktop). */
+  --space-10: 128px; /* Hero top padding. */
+  --radius-none: 0px; /* Every corner. If a platform forces a radius (iOS app icon mask), accept the mask; never draw one yourself. */
+  --stroke-1: 1px; /* Hairlines (`line`) and control borders (`line-strong`). */
+  --stroke-2: 2px; /* Emphasis: the focus ring, the active tab underline, a selected row's edge, rules under section labels. */
+  --control-sm: 28px; /* Small button / input height (tables, toolbars). */
+  --control-md: 36px; /* Default button and input height. */
+  --control-lg: 44px; /* Site CTAs and touch layouts. */
+  --pip: 8px; /* Status pip square. */
+  --measure: 640px; /* Max width of running text. */
+  --content-max: 1200px; /* Max width of the site and docs content column. */
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-martian-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-display-xl: 800 72px/68px var(--font-sans); /* One per page: the hero line on the site and launch posts. Sentence case, ends with a full stop. */
+  --text-display: 800 48px/48px var(--font-sans); /* Section openers on the site, slide titles. */
+  --text-heading-1: 700 32px/36px var(--font-sans); /* Docs page title. */
+  --text-heading-2: 700 24px/28px var(--font-sans); /* Docs section heading. */
+  --text-heading-3: 700 18px/24px var(--font-sans); /* Docs sub-section, panel titles in prose contexts. */
+  --text-body-lg: 400 18px/28px var(--font-sans); /* Lead paragraph under a display line. Max width `measure`. */
+  --text-body: 400 16px/24px var(--font-sans); /* Default running text in docs and on the site. */
+  --text-body-sm: 400 14px/20px var(--font-sans); /* Field hints, captions, dense UI text. */
+  --text-body-strong: 500 16px/24px var(--font-sans); /* Emphasis inside running text. Never 700+ in body copy. */
+  --text-label: 500 11px/16px var(--font-mono); /* Eyebrows, field labels, table headers, status words, nav. Uppercase via CSS (text-transform), written in sentence case in source. */
+  --text-button: 500 12px/16px var(--font-mono); /* Button labels. Uppercase via CSS. */
+  --text-code: 400 13px/22px var(--font-mono); /* Terminal and code blocks. */
+  --text-mono: 400 13px/20px var(--font-mono); /* Data in tables: IDs, hashes, versions, durations, every number a person may compare. */
+  --text-mono-sm: 400 12px/18px var(--font-mono); /* Metadata, timestamps, footnotes. */
+}
+.display-xl {
+  font-family: var(--font-sans);
+  font-size: 72px;
+  line-height: 68px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.display {
+  font-family: var(--font-sans);
+  font-size: 48px;
+  line-height: 48px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.heading-1 {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.heading-2 {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.heading-3 {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-strong {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+.button {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.mono-sm {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
